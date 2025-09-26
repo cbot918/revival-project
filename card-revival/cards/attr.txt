@@ -1,0 +1,6 @@
+A: ally
+E: equipment
+H: heros
+W: weapon
+M: monster
+

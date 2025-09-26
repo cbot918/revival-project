@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>六張卡片示範</title>
+  <style>
+    /* --- 可調整的變數 --- */
+    :root{
+      --card-width: 200px;       /* 卡片寬度（在固定寬度模式下） */
+      --card-aspect: 1.4;        /* 高寬比，card height = width * aspect */
+      --gap: 18px;               /* 卡片間距 */
+      --card-radius: 10px;       /* 卡片圓角 */
+      --card-border: 2px solid #e0e0e0;
+      --card-bg: linear-gradient(180deg,#ffffff,#fbfbff);
+      --accent-top: #f8f0ff;     /* 上方隊伍背景提示色（可選） */
+      --accent-bottom: #f0fbff;  /* 下方隊伍背景提示色（可選） */
+    }
+
+    /* ---- Reset & 置中整個畫面 ---- */
+    * { box-sizing: border-box; }
+    html,body { height:100%; margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; background:#f6f7fb; color:#111; }
+    .wrap {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    /* ---- 卡片容器：上下兩排 ----
+       我們用 CSS Grid，兩列，每列 3 欄 */
+    .battle {
+      width: min(1200px, 100%);   /* 最大寬度但可收縮 */
+      display:grid;
+      grid-template-rows: auto auto; /* 上下兩排 */
+      gap: var(--gap);
+      row-gap: calc(var(--gap) * 1.8); /* 上下排間距可以稍放大 */
+    }
+
+    /* 每一排內部也是個 grid，三欄 */
+    .row {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+      align-items: stretch; /* 讓卡片同高 */
+    }
+
+    /* 卡片本體 */
+    .card {
+      /* 用內部的比例來維持一致高度（可以改成固定高度） */
+      width:100%;
+      aspect-ratio: calc(var(--card-aspect));
+      background: var(--card-bg);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      box-shadow: 0 6px 18px rgba(20,20,50,0.06);
+      display:flex;
+      flex-direction:column;
+      padding:12px;
+      transition: transform .18s ease, box-shadow .18s ease;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card:focus,
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(20,20,50,0.12);
+      outline: none;
+    }
+
+    /* 卡片內容示範 */
+    .card .title { font-weight:700; margin-bottom:6px; font-size:0.98rem; }
+    .card .sub { font-size:0.84rem; color:#555; margin-bottom:8px; }
+    .card .stats { margin-top:auto; display:flex; gap:8px; align-items:center; font-size:0.86rem; color:#333; }
+
+    /* 可用不同的配色來區分上/下隊伍 */
+    .top .card { border-color: #e6d6ff; background: linear-gradient(180deg,#fffaff,#fbf5ff); }
+    .bottom .card { border-color: #dff4ff; background: linear-gradient(180deg,#ffffff,#f6fdff); }
+
+    /* 響應式：窄螢幕時改為 2 欄、再窄時每行1欄（直列） */
+    @media (max-width: 900px) {
+      .row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .battle { row-gap: calc(var(--gap) * 1.2); }
+      .row { grid-template-columns: 1fr; }
+    }
+
+    /* 小提示：若你想要卡片維持固定寬度，而不是等分，可把 .row 改為
+       grid-template-columns: repeat(3, minmax(0, var(--card-width))); 
+       但預設的 1fr 是比較彈性的做法。 */
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="battle" role="group" aria-label="卡片對戰區">
+      <!-- 上排（隊伍 A / 玩家上方） -->
+      <div class="row top" aria-label="上方隊伍">
+        <div class="card" tabindex="0">
+          <div class="title">上方卡片 1</div>
+          <div class="sub">角色：戰士</div>
+          <div class="stats">
+            <div>HP 120</div>
+            <div>ATK 32</div>
+            <div>DEF 10</div>
+          </div>
+        </div>
+
+        <div class="card" tabindex="0">
+          <div class="title">上方卡片 2</div>
+          <div class="sub">角色：法師</div>
+          <div class="stats">
+            <div>HP 80</div>
+            <div>ATK 46</div>
+            <div>MP 50</div>
+          </div>
+        </div>
+
+        <div class="card" tabindex="0">
+          <div class="title">上方卡片 3</div>
+          <div class="sub">角色：弓手</div>
+          <div class="stats">
+            <div>HP 95</div>
+            <div>ATK 38</div>
+            <div>SPD 28</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下排（隊伍 B / 玩家下方） -->
+      <div class="row bottom" aria-label="下方隊伍">
+        <div class="card" tabindex="0">
+          <div class="title">下方卡片 1</div>
+          <div class="sub">角色：守護者</div>
+          <div class="stats">
+            <div>HP 150</div>
+            <div>ATK 22</div>
+            <div>DEF 20</div>
+          </div>
+        </div>
+
+        <div class="card" tabindex="0">
+          <div class="title">下方卡片 2</div>
+          <div class="sub">角色：刺客</div>
+          <div class="stats">
+            <div>HP 75</div>
+            <div>ATK 52</div>
+            <div>CRIT 12%</div>
+          </div>
+        </div>
+
+        <div class="card" tabindex="0">
+          <div class="title">下方卡片 3</div>
+          <div class="sub">角色：治療師</div>
+          <div class="stats">
+            <div>HP 90</div>
+            <div>ATK 14</div>
+            <div>HEAL 40</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
